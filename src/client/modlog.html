@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mod Activity Log</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <div id="secure-ui" style="display: none;">
+      <div class="header">
+        <div class="header-left">
+          <h1>Mod Activity Log</h1>
+          <div class="subtitle" id="subtitle">Loading data...</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-hours="24">Last 24h</button>
+        <button class="filter-btn" data-hours="168">Last 7d</button>
+        <button class="filter-btn" data-hours="720">All (30d)</button>
+      </div>
+    </div>
+
+    <div id="content"></div>
+
+    <div id="secure-footer" class="footer" style="display: none;">
+      Powered by <strong>Mahasena Mod Toolkit</strong> &middot; Entries auto-expire after 30 days
+    </div>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

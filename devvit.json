@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "mahasena-mod-too",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "modlog.html",
+        "height": "tall"
+      }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Mop comments",
+        "description": "Remove this comment and all child comments. This might take a few seconds to run.",
+        "location": "comment",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/mop-comment"
+      },
+      {
+        "label": "Mop post comments",
+        "description": "Remove all comments of this post. This might take a few seconds to run.",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/mop-post"
+      },
+      {
+        "label": "Quick Action: Remove as Rule Violation",
+        "description": "Remove + Lock + Comment with rule violation reason.",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/quick-rule-violation"
+      },
+      {
+        "label": "Quick Action: Remove as Spam",
+        "description": "Remove + Lock + Comment with spam reason.",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/quick-spam"
+      },
+      {
+        "label": "Quick Action: Remove as Off-Topic",
+        "description": "Remove + Lock + Comment with off-topic reason.",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/quick-off-topic"
+      },
+      {
+        "label": "Quick Action: Custom Removal",
+        "description": "Remove + Lock + Comment with a custom reason you type.",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/quick-custom"
+      },
+      {
+        "label": "Mahasena Settings",
+        "description": "Configure Mahasena Mod Toolkit settings for this subreddit.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/settings"
+      },
+      {
+        "label": "View Mod Activity Log",
+        "description": "View a summary of recent mod actions recorded by Mahasena.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/mod-log"
+      },
+      {
+        "label": "Reset Mod Log Post",
+        "description": "Remove the pinned mod log post and clear the stored ID. Use this if the log post is broken.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/reset-modlog"
+      }
+    ]
+  },
+  "forms": {
+    "mopComment": "/internal/form/mop-comment-submit",
+    "mopPost": "/internal/form/mop-post-submit",
+    "quickCustomAction": "/internal/form/quick-custom-submit",
+    "settingsForm": "/internal/form/settings-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onPostReport": "/internal/triggers/on-post-report",
+    "onCommentReport": "/internal/triggers/on-comment-report",
+    "onPostSubmit": "/internal/triggers/on-post-submit",
+    "onModAction": "/internal/triggers/on-mod-action"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "permissions": {
+    "reddit": true,
+    "redis": true
+  },
+  "dev": {
+    "subreddit": "mahasena_mod_too_dev"
+  }
+}

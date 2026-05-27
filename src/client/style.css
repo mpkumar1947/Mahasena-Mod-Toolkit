@@ -1,0 +1,172 @@
+:root {
+  /* Light mode defaults */
+  --bg: #ffffff;
+  --surface: #f6f7f8;
+  --surface-alt: #e2e4e6;
+  --border: #edeff1;
+  --text: #1c1c1c;
+  --text-muted: #7c7c7c;
+  --accent: #ff4500;
+  --accent-hover: #e03d00;
+  --success: #46d160;
+  --error: #ea0027;
+  --row-even: #ffffff;
+  --row-odd: #fbfbfa;
+  --row-hover: #f0f0f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1b;
+    --surface: #272729;
+    --surface-alt: #2d2d2f;
+    --border: #343536;
+    --text: #d7dadc;
+    --text-muted: #818384;
+    --accent: #ff4500;
+    --accent-hover: #ff5722;
+    --success: #46d160;
+    --error: #ff4444;
+    --row-even: #1e1e1f;
+    --row-odd: #262627;
+    --row-hover: #333335;
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container { max-width: 100%; padding: 16px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-left h1 { font-size: 20px; font-weight: 700; color: var(--text); }
+.header-left .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover { background: var(--surface-alt); color: var(--text); }
+
+.filter-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.info-text { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.log-table thead th {
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.log-table tbody tr { transition: background 0.1s ease; }
+.log-table tbody tr:nth-child(even) { background: var(--row-even); }
+.log-table tbody tr:nth-child(odd) { background: var(--row-odd); }
+.log-table tbody tr:hover { background: var(--row-hover); }
+
+.log-table td {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.log-table td:first-child {
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.mod-name { color: var(--accent); font-weight: 500; }
+
+.action-badge {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: monospace;
+  color: var(--text);
+}
+
+.details-cell {
+  color: var(--text-muted);
+  font-size: 12px;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.state-icon { font-size: 48px; margin-bottom: 16px; }
+.state-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.state-subtitle { font-size: 13px; color: var(--text-muted); }
+.error-text { color: var(--error); }
+
+.table-wrapper { max-height: 460px; overflow-y: auto; border-radius: 8px; }
+.table-wrapper::-webkit-scrollbar { width: 6px; }
+.table-wrapper::-webkit-scrollbar-track { background: var(--bg); }
+.table-wrapper::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.footer { margin-top: 12px; text-align: center; font-size: 11px; color: var(--text-muted); }
